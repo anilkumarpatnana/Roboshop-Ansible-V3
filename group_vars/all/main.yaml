@@ -1,28 +1,28 @@
 
-#Below are stored in aws secrets manager.(No NEED TO MANAGE ENCRYPTION)
-ansible_user: "{{ (lookup('amazon.aws.aws_secret', 'roboshop/dev/ansible', region='us-east-1') | from_json)['ansible_user'] }}"
-ansible_password: "{{ (lookup('amazon.aws.aws_secret', 'roboshop/dev/ansible', region='us-east-1') | from_json)['ansible_password'] }}"
+# #Below are stored in aws secrets manager.(No NEED TO MANAGE ENCRYPTION)
+# ansible_user: "{{ (lookup('amazon.aws.aws_secret', 'roboshop/dev/ansible', region='us-east-1') | from_json)['ansible_user'] }}"
+# ansible_password: "{{ (lookup('amazon.aws.aws_secret', 'roboshop/dev/ansible', region='us-east-1') | from_json)['ansible_password'] }}"
 
 
-#Below are stored in ansible vault (NEED TO MANAGE ENCRYPTION)
+# #Below are stored in ansible vault (NEED TO MANAGE ENCRYPTION)
 
-rabbitmq_user: "{{vault_rabbitmq_user}}"
-rabbitmq_password: "{{vault_rabbitmq_password}}"
-mysql_secure_installation: "{{vault_mysql_secure_installation}}"
-shipping_db_user: "{{vault_shipping_db_user}}"
-shipping_db_password: "{{vault_shipping_db_password}}"
-rabbitmq_amqp_user: "{{vault_rabbitmq_amqp_user}}"
-rabbitmq_amqp_password: "{{vault_rabbitmq_amqp_password}}"
+# rabbitmq_user: "{{vault_rabbitmq_user}}"
+# rabbitmq_password: "{{vault_rabbitmq_password}}"
+# mysql_secure_installation: "{{vault_mysql_secure_installation}}"
+# shipping_db_user: "{{vault_shipping_db_user}}"
+# shipping_db_password: "{{vault_shipping_db_password}}"
+# rabbitmq_amqp_user: "{{vault_rabbitmq_amqp_user}}"
+# rabbitmq_amqp_password: "{{vault_rabbitmq_amqp_password}}"
 
-servers: ["mongodb","redis","mysql","rabbitmq","catalogue","user","cart","shipping","payment","frontend"]
+# servers: ["mongodb","redis","mysql","rabbitmq","catalogue","user","cart","shipping","payment","frontend"]
 
-mongodb_host: roboshop.mongodb.anilkumarpatnana.online
-redis_host: roboshop.redis.anilkumarpatnana.online
-mysql_host: roboshop.mysql.anilkumarpatnana.online
-rabbitmq_host: roboshop.rabbitmq.anilkumarpatnana.online
-catalogue_host: roboshop.catalogue.anilkumarpatnana.online
-user_host: roboshop.user.anilkumarpatnana.online
-cart_host: roboshop.cart.anilkumarpatnana.online
-shipping_host: roboshop.shipping.anilkumarpatnana.online
-payment_host: roboshop.payment.anilkumarpatnana.online
-frontend_host: roboshop.frontend.anilkumarpatnana.online
+mongodb_host: mongodb-{{ env }}.anilkumarpatnana.online
+redis_host: redis-{{ env }}.anilkumarpatnana.online
+mysql_host: mysql-{{ env }}.anilkumarpatnana.online
+rabbitmq_host: rabbitmq-{{ env }}.anilkumarpatnana.online
+catalogue_host: catalogue-{{ env }}.anilkumarpatnana.online
+user_host: user-{{ env }}.anilkumarpatnana.online
+cart_host: cart-{{ env }}.anilkumarpatnana.online
+shipping_host: shipping-{{ env }}.anilkumarpatnana.online
+payment_host: payment-{{ env }}.anilkumarpatnana.online
+frontend_host: frontend-{{ env }}.anilkumarpatnana.online
