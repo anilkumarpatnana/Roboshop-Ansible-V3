@@ -19,6 +19,13 @@
 
 mysql_secure_installation: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/mysql/mysql_secure_installation', region='us-east-1') ) }}"
 
+rabbitmq_user: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/rabbitmq_user', region='us-east-1') ) }}"
+
+rabbitmq_password: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/rabbitmq_password', region='us-east-1') ) }}"
+
+rabbitmq_amqp_user: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/rabbitmq_amqp_user', region='us-east-1') ) }}"
+
+rabbitmq_amqp_password: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/rabbitmq_amqp_password', region='us-east-1') ) }}"
 
 mongodb_host: mongodb-{{ env }}.anilkumarpatnana.online
 redis_host: redis-{{ env }}.anilkumarpatnana.online
