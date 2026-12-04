@@ -16,6 +16,10 @@
 
 # servers: ["mongodb","redis","mysql","rabbitmq","catalogue","user","cart","shipping","payment","frontend"]
 
+
+mysql_secure_installation: "{{ (lookup('amazon.aws.aws_ssm', 'roboshop/dev/mysql/mysql_secure_installation', region='us-east-1') ) }}"
+
+
 mongodb_host: mongodb-{{ env }}.anilkumarpatnana.online
 redis_host: redis-{{ env }}.anilkumarpatnana.online
 mysql_host: mysql-{{ env }}.anilkumarpatnana.online
