@@ -13,12 +13,17 @@
       include_role:
           name: common
           tasks_from: systemd-setup
-    
+    - name: Installing botocore and boto3
+      ansible.builtin.package:
+        name:
+          - python3-boto3
+          - python3-botocore
+        state: present
     - name: Loading shipping data to mysql-server using MySQL client
-      ansible.builtin.shell: mysql -h roboshop.mysql.anilkumarpatnana.online -uroot -pRoboShop@1 < /app/db/master-data.sql
+      ansible.builtin.shell: mysql -h mysql-{{ env }}.anilkumarpatnana.online -uroot -pRoboShop@1 < /app/db/master-data.sql
 
     - name: Creating app user for cities database
-      ansible.builtin.shell: mysql -h roboshop.mysql.anilkumarpatnana.online -uroot -pRoboShop@1 < /app/db/app-user.sql
+      ansible.builtin.shell: mysql -h mysql-{{ env }}.anilkumarpatnana.online -uroot -pRoboShop@1 < /app/db/app-user.sql
    
     - name: restart systemd and service
       include_role:
