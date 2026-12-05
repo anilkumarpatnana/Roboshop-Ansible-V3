@@ -27,6 +27,11 @@ rabbitmq_amqp_user: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/ra
 
 rabbitmq_amqp_password: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/rabbitmq_amqp_password', region='us-east-1') ) }}"
 
+
+shipping_db_user: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/shipping/shipping_db_user', region='us-east-1') ) }}"
+
+shipping_db_password: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/shipping/shipping_db_password', region='us-east-1') ) }}"
+
 mongodb_host: mongodb-{{ env }}.anilkumarpatnana.online
 redis_host: redis-{{ env }}.anilkumarpatnana.online
 mysql_host: mysql-{{ env }}.anilkumarpatnana.online
