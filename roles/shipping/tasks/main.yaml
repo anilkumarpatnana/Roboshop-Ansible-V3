@@ -1,4 +1,11 @@
     
+    
+    - name: Installing botocore and boto3
+      ansible.builtin.package:
+        name:
+          - python3-boto3
+          - python3-botocore
+        state: present
     - name: application setup
       include_role: 
           name: common
@@ -13,12 +20,6 @@
       include_role:
           name: common
           tasks_from: systemd-setup
-    - name: Installing botocore and boto3
-      ansible.builtin.package:
-        name:
-          - python3-boto3
-          - python3-botocore
-        state: present
     - name: Loading shipping data to mysql-server using MySQL client
       ansible.builtin.shell: mysql -h mysql-{{ env }}.anilkumarpatnana.online -uroot -pRoboShop@1 < /app/db/master-data.sql
 
