@@ -23,9 +23,9 @@ rabbitmq_user: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/rabbitm
 
 rabbitmq_password: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/rabbitmq_password', region='us-east-1') ) }}"
 
-rabbitmq_amqp_user: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/rabbitmq_amqp_user', region='us-east-1') ) }}"
+# rabbitmq_amqp_user: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/rabbitmq_amqp_user', region='us-east-1') ) }}"
 
-rabbitmq_amqp_password: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/rabbitmq_amqp_password', region='us-east-1') ) }}"
+# rabbitmq_amqp_password: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/rabbitmq/rabbitmq_amqp_password', region='us-east-1') ) }}"
 
 
 shipping_db_user: "{{ (lookup('amazon.aws.aws_ssm', '/roboshop/dev/shipping/shipping_db_user', region='us-east-1') ) }}"
