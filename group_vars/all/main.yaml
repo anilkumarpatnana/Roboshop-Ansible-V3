@@ -36,9 +36,10 @@ mongodb_host: mongodb-{{ env }}.anilkumarpatnana.online
 redis_host: redis-{{ env }}.anilkumarpatnana.online
 mysql_host: mysql-{{ env }}.anilkumarpatnana.online
 rabbitmq_host: rabbitmq-{{ env }}.anilkumarpatnana.online
-catalogue_host: catalogue-{{ env }}.anilkumarpatnana.online
-user_host: user-{{ env }}.anilkumarpatnana.online
-cart_host: cart-{{ env }}.anilkumarpatnana.online
-shipping_host: shipping-{{ env }}.anilkumarpatnana.online
-payment_host: payment-{{ env }}.anilkumarpatnana.online
+
+catalogue_host: catalogue.backend-alb-{{ env }}.anilkumarpatnana.online
+user_host: user.backend-alb-{{ env }}.anilkumarpatnana.online
+cart_host: cart.backend-alb-{{ env }}.anilkumarpatnana.online
+shipping_host: shipping.backend-alb-{{ env }}.anilkumarpatnana.online
+payment_host: payment.backend-alb-{{ env }}.anilkumarpatnana.online
 frontend_host: frontend-{{ env }}.anilkumarpatnana.online
